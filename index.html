@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dranks Productions | Pluta Gavon</title>
+  <style>
+    :root { --accent: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 1.5rem 1rem 3rem; background: linear-gradient(135deg, #090d16, #161e31); font-family: system-ui, sans-serif; color: #f8fafc; display: flex; justify-content: center; transition: 0.3s; }
+    body.light-mode { background: linear-gradient(135deg, #e2e8f0, #f8fafc); color: #0f172a; }
+    .container { width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 1.25rem; }
+    .top-bar, .card { background: rgba(255,255,255,0.06); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1.25rem; flex-wrap: wrap; gap: 0.5rem; }
+    .card { border-top: 3px solid var(--accent); padding: 1.75rem; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+    body.light-mode .top-bar, body.light-mode .card { background: rgba(255,255,255,0.92); border-color: rgba(0,0,0,0.1); border-top-color: var(--accent); }
+    .badge { display: inline-block; background: var(--accent); color: #090d16; font-weight: 800; font-size: 0.75rem; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 999px; margin-bottom: 0.6rem; }
+    h1 { margin: 0 0 0.25rem; font-size: 2.2rem; background: linear-gradient(90deg, var(--accent), #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    h2 { margin: 0 0 0.75rem; font-size: 1.3rem; }
+    p { line-height: 1.6; opacity: 0.92; margin: 0 0 0.9rem; }
+    .callout { background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent); padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin-top: 0.75rem; }
+    .box { background: rgba(0,0,0,0.25); padding: 0.95rem; border-radius: 12px; }
+    body.light-mode .box, body.light-mode .callout { background: rgba(0,0,0,0.05); }
+    .box strong { display: block; color: var(--accent); margin-bottom: 0.25rem; }
+    .box span { font-size: 0.88rem; opacity: 0.88; display: block; line-height: 1.4; }
+    label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.35rem; }
+    select, input[type="text"], input[type="range"] { width: 100%; padding: 0.6rem 0.8rem; border-radius: 10px; border: 1px solid rgba(148,163,184,0.3); background: rgba(15,23,42,0.75); color: inherit; font-size: 0.95rem; }
+    input[type="range"] { padding: 0; accent-color: var(--accent); }
+    body.light-mode select, body.light-mode input[type="text"] { background: #fff; }
+    .addon-item { display: flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.05); padding: 0.6rem 0.8rem; border-radius: 10px; cursor: pointer; font-size: 0.9rem; }
+    body.light-mode .addon-item { background: rgba(0,0,0,0.05); }
+    .addon-item input { accent-color: var(--accent); }
+    .quote-box { background: rgba(0,0,0,0.3); border: 1px solid var(--accent); border-radius: 12px; padding: 1rem; margin-top: 1rem; }
+    body.light-mode .quote-box { background: rgba(0,0,0,0.04); }
+    .quote-row { display: flex; justify-content: space-between; padding: 0.35rem 0; font-size: 0.95rem; }
+    .quote-total { border-top: 1px solid rgba(148,163,184,0.25); margin-top: 0.4rem; padding-top: 0.6rem; font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+    .btn-group { display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
+    .btn { flex: 1; min-width: 160px; padding: 0.7rem 1rem; background: var(--accent); color: #090d16; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; text-align: center; text-decoration: none; font-size: 0.95rem; }
+    .btn-outline { flex: initial; min-width: auto; background: transparent; border: 1px solid var(--accent); color: inherit; padding: 0.5rem 0.9rem; }
+    .email-link { color: var(--accent); font-weight: bold; text-decoration: none; }
+  </style>
+<link type="text/css" rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <strong>🎛️ DRANKS PRODUCTIONS</strong>
+      <div style="display:flex; gap:0.5rem;">
+        <select id="accent-select" aria-label="Accent Vibe">
+          <option value="#38bdf8">Cyber Blue</option>
+          <option value="#a855f7">Purple Haze</option>
+          <option value="#4ade80">Studio Green</option>
+          <option value="#fbbf24">Gold Plaque</option>
+          <option value="#f43f5e">Drill Red</option>
+        </select>
+        <button id="theme-btn" class="btn btn-outline">Light / Dark</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge">Drill • Trap • Hip-Hop</span>
+      <h1>Dranks Productions</h1>
+      <p><strong>Created by Pluta Gavon 👋</strong></p>
+      <p>Hey, I'm <strong>Pluta Gavon</strong>, the creator behind <strong>Dranks Productions</strong>. I produce drill, trap, and hip-hop. For me, making music is a passion, not a full-time grind. Being an artist is about more than just a paycheck—it's about releasing built-up energy and expressing your own unique style.</p>
+      <p>Because I approach this for the love of the craft, my rates depend on what you're looking for. I take on some projects as creative investments, while others are priced based on the hours and work involved. Even though this is a passion project for me, high-quality production still takes serious time and resources, so it isn't free.</p>
+      <div class="callout"><strong>💳 Payment Tab Policy:</strong> I do offer payment tabs for clients, though they need to be paid off on time to keep things running smoothly. Thanks for stopping by, and let's make something great.</div>
+    </div>
+
+    <div class="card">
+      <h2>🔥 What I Do &amp; Bring to the Table</h2>
+      <p>As a music producer, I build custom beats around your style—whether you're freestyling or writing lyrics. <strong>Let me know upfront if you plan to write lyrics to the beat</strong> so I don't start ahead of you.</p>
+      <div class="grid">
+        <div class="box"><strong>🎹 Beats &amp; Soundtracks</strong><span>Custom drill, trap, and hip-hop production tailored to your sound and vision.</span></div>
+        <div class="box"><strong>✍️ Lyrics &amp; Writing Support</strong><span>Collaborative bar-writing support when you want help putting verses together.</span></div>
+        <div class="box"><strong>🎨 Cover Art (GFX Certified)</strong><span>Single and album covers designed completely from scratch.</span></div>
+        <div class="box"><strong>📱 Social Media Setup</strong><span>I'll set up your artist pages from scratch and hand over full access.</span></div>
+        <div class="box"><strong>📧 Dedicated Fan Email</strong><span>A separate Gmail account for fan and business outreach, with full access yours.</span></div>
+        <div class="box"><strong>📈 Artist Growth</strong><span>Helping you build real momentum and make noise in the game.</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧮 Commission &amp; Tab Estimator</h2>
+      <div class="grid">
+        <div><label for="project-type">Project Type / Deal</label><select id="project-type"><option value="50">Custom Beat ($50 base)</option><option value="85">Full Track + Arrangement ($85 base)</option><option value="25">Creative Investment / Split ($25 upfront)</option></select></div>
+        <div><label for="workflow-type">Recording Workflow</label><select id="workflow-type"><option value="Freestyling (Build beat first)">Freestyling (Build beat first)</option><option value="Writing Lyrics (Hold start upfront)">Writing Lyrics (Hold start upfront)</option></select></div>
+        <div><label for="studio-hours">Est. Hours ($15/hr): <span id="hours-label">2 hrs</span></label><input type="range" id="studio-hours" min="1" max="10" value="2"></div>
+        <div><label for="payment-plan">Payment Option</label><select id="payment-plan"><option value="full">Pay in Full Upfront</option><option value="tab50">Payment Tab (50% Deposit / 50% On Time)</option><option value="tab30">Payment Tab (30% Deposit / 70% On Time)</option></select></div>
+      </div>
+
+      <label style="margin-top:1rem;">Add-On Services:</label>
+      <div class="grid">
+        <label class="addon-item"><input type="checkbox" class="addon-check" value="20" data-name="Lyrics Support (+$20)"> Lyrics Support (+$20)</label>
+        <label class="addon-item"><input type="checkbox" class="addon-check" value="25" data-name="GFX Cover Art (+$25)"> GFX Cover Art (+$25)</label>
+        <label class="addon-item"><input type="checkbox" class="addon-check" value="15" data-name="Social Media Setup (+$15)"> Social Media Setup (+$15)</label>
+        <label class="addon-item"><input type="checkbox" class="addon-check" value="10" data-name="Dedicated Fan Gmail (+$10)"> Dedicated Fan Gmail (+$10)</label>
+      </div>
+
+      <div style="margin-top:1rem;"><label for="artist-name">Your Artist Name &amp; Vibe</label><input type="text" id="artist-name" placeholder="e.g., Lil Ghost - Dark NY/UK Drill"></div>
+
+      <div class="quote-box">
+        <div class="quote-row"><span>Workflow:</span><strong id="summary-workflow">Freestyling</strong></div>
+        <div class="quote-row"><span>Due Today (Deposit):</span><strong id="summary-deposit">$80.00</strong></div>
+        <div class="quote-row"><span>Remaining Tab Balance:</span><strong id="summary-tab">$0.00</strong></div>
+        <div class="quote-row quote-total"><span>Estimated Total:</span><span id="summary-total">$80.00</span></div>
+      </div>
+      <div class="btn-group">
+        <button id="copy-quote-btn" class="btn">📋 Copy Summary</button>
+        <a id="email-quote-btn" href="mailto:gavonpluta081@gmail.com" class="btn">✉️ Email Pluta</a>
+      </div>
+      <div id="copied-msg" style="text-align:center; color:var(--accent); font-weight:bold; margin-top:0.5rem;"></div>
+    </div>
+
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+      <div>
+        <h2 style="margin-bottom:0.2rem;">📬 Contact Pluta Gavon</h2>
+        <p style="margin:0;">Lock in a session, start a tab, or ask a question.</p>
+      </div>
+      <a href="mailto:gavonpluta081@gmail.com" class="email-link">gavonpluta081@gmail.com</a>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const checks = document.querySelectorAll('.addon-check');
+
+    $('accent-select').onchange = e => document.documentElement.style.setProperty('--accent', e.target.value);
+    $('theme-btn').onclick = () => document.body.classList.toggle('light-mode');
+
+    function getReceipt() {
+      const addons = [...checks].filter(b => b.checked).map(b => b.dataset.name).join(', ') || 'None';
+      return [
+        'DRANKS PRODUCTIONS - COMMISSION REQUEST',
+        'Artist: ' + ($('artist-name').value.trim() || 'Not specified'),
+        'Package: ' + $('project-type').selectedOptions[0].text,
+        'Workflow: ' + $('workflow-type').value,
+        'Hours: ' + $('studio-hours').value + ' hrs',
+        'Add-Ons: ' + addons,
+        'Plan: ' + $('payment-plan').selectedOptions[0].text,
+        'Due Today: ' + $('summary-deposit').textContent + ' | Tab: ' + $('summary-tab').textContent,
+        'Total: ' + $('summary-total').textContent
+      ].join('\n');
+    }
+
+    function updateCalc() {
+      const hrs = Number($('studio-hours').value);
+      $('hours-label').textContent = hrs + (hrs === 1 ? ' hr' : ' hrs');
+      const addSum = [...checks].reduce((s, b) => s + (b.checked ? Number(b.value) : 0), 0);
+      const total = Number($('project-type').value) + (hrs * 15) + addSum;
+      const plan = $('payment-plan').value;
+      const dep = plan === 'tab50' ? total * 0.5 : plan === 'tab30' ? total * 0.3 : total;
+
+      $('summary-workflow').textContent = $('workflow-type').value;
+      $('summary-deposit').textContent = '$' + dep.toFixed(2);
+      $('summary-tab').textContent = '$' + (total - dep).toFixed(2);
+      $('summary-total').textContent = '$' + total.toFixed(2);
+
+      const subj = encodeURIComponent('Dranks Productions - ' + ($('artist-name').value.trim() || 'New Artist'));
+      $('email-quote-btn').href = 'mailto:gavonpluta081@https://gmail.com' + subj + '&body=' + encodeURIComponent(getReceipt());
+    }
+
+    ['project-type', 'workflow-type', 'studio-hours', 'payment-plan', 'artist-name'].forEach(id => {
+      $(id).oninput = updateCalc;
+      $(id).onchange = updateCalc;
+    });
+    checks.forEach(b => b.onchange = updateCalc);
+
+    $('copy-quote-btn').onclick = () => {
+      navigator.clipboard.writeText(getReceipt()).then(() => {
+        $('copied-msg').textContent = '✓ Commission summary copied!';
+        setTimeout(() => $('copied-msg').textContent = '', 3500);
+      });
+    };
+
+    updateCalc();
+  </script>
+<script type="text/javascript" src="js/script.js"></script>
+</body>
+</html>
+
+    <link rel="icon" type="image/png" href="/favicon.png">
