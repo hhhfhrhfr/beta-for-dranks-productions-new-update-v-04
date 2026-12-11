@@ -182,7 +182,7 @@
 
     <link rel="icon" type="image/png" href="/favicon.png">
 
-<!-- Part 1: Sample Beats Section & Custom Player -->
+<!-- Part 1: Sample Beats Section (Track 1 + Track 2) -->
 <section id="sample-beats" style="
   position: relative;
   overflow: hidden;
@@ -191,7 +191,7 @@
   padding: 75px 20px;
   text-align: center;
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  min-height: 480px;
+  min-height: 540px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -232,107 +232,190 @@
       border: 1px solid rgba(168, 85, 247, 0.55);
       box-shadow: 0 0 40px rgba(168, 85, 247, 0.25);
       transition: box-shadow 0.08s ease-out, border-color 0.08s ease-out;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     ">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-        <div style="text-align: left;">
-          <span style="
-            display: inline-block;
-            background: rgba(168, 85, 247, 0.2);
-            color: #d8b4fe;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            padding: 3px 8px;
-            border-radius: 6px;
-            border: 1px solid rgba(168, 85, 247, 0.4);
-            text-transform: uppercase;
-            margin-bottom: 5px;
-          ">Featured Beat</span>
-          <h3 style="margin: 0; font-size: 1.25rem; color: #ffffff; font-weight: 700;">
-            Track 1 — Sample Beat
-          </h3>
+
+      <!-- TRACK 1 -->
+      <div class="track-row" data-src="/track1.mp3">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <div style="text-align: left;">
+            <span style="
+              display: inline-block;
+              background: rgba(168, 85, 247, 0.2);
+              color: #d8b4fe;
+              font-size: 0.7rem;
+              font-weight: 700;
+              letter-spacing: 1.5px;
+              padding: 3px 8px;
+              border-radius: 6px;
+              border: 1px solid rgba(168, 85, 247, 0.4);
+              text-transform: uppercase;
+              margin-bottom: 5px;
+            ">Track 01</span>
+            <h3 style="margin: 0; font-size: 1.2rem; color: #ffffff; font-weight: 700;">
+              Track 1 — Sample Beat
+            </h3>
+          </div>
+          <div class="eq-bars" style="display: flex; align-items: flex-end; gap: 3px; height: 22px; opacity: 0.35;">
+            <span style="width: 4px; height: 8px; background: #c084fc; border-radius: 2px; transition: height 0.06s;"></span>
+            <span style="width: 4px; height: 16px; background: #a855f7; border-radius: 2px; transition: height 0.06s;"></span>
+            <span style="width: 4px; height: 12px; background: #e879f9; border-radius: 2px; transition: height 0.06s;"></span>
+            <span style="width: 4px; height: 19px; background: #9333ea; border-radius: 2px; transition: height 0.06s;"></span>
+          </div>
         </div>
-        <div id="eq-bars" style="display: flex; align-items: flex-end; gap: 3px; height: 22px; opacity: 0.35;">
-          <span style="width: 4px; height: 8px; background: #c084fc; border-radius: 2px; transition: height 0.06s;"></span>
-          <span style="width: 4px; height: 16px; background: #a855f7; border-radius: 2px; transition: height 0.06s;"></span>
-          <span style="width: 4px; height: 12px; background: #e879f9; border-radius: 2px; transition: height 0.06s;"></span>
-          <span style="width: 4px; height: 19px; background: #9333ea; border-radius: 2px; transition: height 0.06s;"></span>
-        </div>
-      </div>
 
-      <audio id="audio-track-1" src="/track1.mp3" preload="metadata" crossorigin="anonymous"></audio>
+        <audio class="track-audio" src="/track1.mp3" preload="metadata" crossorigin="anonymous"></audio>
 
-      <div style="display: flex; align-items: center; gap: 14px;">
-        <button id="play-btn-1" aria-label="Play or Pause" style="
-          width: 48px;
-          height: 48px;
-          border-radius: 50%;
-          border: none;
-          background: linear-gradient(135deg, #a855f7, #6b21a8);
-          color: #fff;
-          font-size: 1.1rem;
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
-          flex-shrink: 0;
-        ">▶</button>
-
-        <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
-          <div id="progress-container-1" style="
-            width: 100%;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 999px;
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button class="play-btn" aria-label="Play or Pause" style="
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #a855f7, #6b21a8);
+            color: #fff;
+            font-size: 1.05rem;
             cursor: pointer;
-            position: relative;
-            overflow: hidden;
-          ">
-            <div id="progress-fill-1" style="
-              width: 0%;
-              height: 100%;
-              background: linear-gradient(90deg, #c084fc, #a855f7, #e879f9);
-              box-shadow: 0 0 12px #a855f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
+            flex-shrink: 0;
+          ">▶</button>
+
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+            <div class="progress-container" style="
+              width: 100%;
+              height: 8px;
+              background: rgba(255, 255, 255, 0.12);
               border-radius: 999px;
-            "></div>
-          </div>
-          <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: #a1a1aa;">
-            <span id="current-time-1">0:00</span>
-            <span id="duration-1">0:00</span>
+              cursor: pointer;
+              position: relative;
+              overflow: hidden;
+            ">
+              <div class="progress-fill" style="
+                width: 0%;
+                height: 100%;
+                background: linear-gradient(90deg, #c084fc, #a855f7, #e879f9);
+                box-shadow: 0 0 12px #a855f7;
+                border-radius: 999px;
+              "></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: #a1a1aa;">
+              <span class="current-time">0:00</span>
+              <span class="duration">0:00</span>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- Divider Line -->
+      <div style="height: 1px; background: rgba(168, 85, 247, 0.25); width: 100%;"></div>
+
+      <!-- TRACK 2 -->
+      <div class="track-row" data-src="/track2.mp3">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <div style="text-align: left;">
+            <span style="
+              display: inline-block;
+              background: rgba(168, 85, 247, 0.2);
+              color: #d8b4fe;
+              font-size: 0.7rem;
+              font-weight: 700;
+              letter-spacing: 1.5px;
+              padding: 3px 8px;
+              border-radius: 6px;
+              border: 1px solid rgba(168, 85, 247, 0.4);
+              text-transform: uppercase;
+              margin-bottom: 5px;
+            ">Track 02</span>
+            <h3 style="margin: 0; font-size: 1.2rem; color: #ffffff; font-weight: 700;">
+              Track 2 — Sample Beat
+            </h3>
+          </div>
+          <div class="eq-bars" style="display: flex; align-items: flex-end; gap: 3px; height: 22px; opacity: 0.35;">
+            <span style="width: 4px; height: 8px; background: #c084fc; border-radius: 2px; transition: height 0.06s;"></span>
+            <span style="width: 4px; height: 16px; background: #a855f7; border-radius: 2px; transition: height 0.06s;"></span>
+            <span style="width: 4px; height: 12px; background: #e879f9; border-radius: 2px; transition: height 0.06s;"></span>
+            <span style="width: 4px; height: 19px; background: #9333ea; border-radius: 2px; transition: height 0.06s;"></span>
+          </div>
+        </div>
+
+        <audio class="track-audio" src="/track2.mp3" preload="metadata" crossorigin="anonymous"></audio>
+
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button class="play-btn" aria-label="Play or Pause" style="
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #a855f7, #6b21a8);
+            color: #fff;
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
+            flex-shrink: 0;
+          ">▶</button>
+
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+            <div class="progress-container" style="
+              width: 100%;
+              height: 8px;
+              background: rgba(255, 255, 255, 0.12);
+              border-radius: 999px;
+              cursor: pointer;
+              position: relative;
+              overflow: hidden;
+            ">
+              <div class="progress-fill" style="
+                width: 0%;
+                height: 100%;
+                background: linear-gradient(90deg, #c084fc, #a855f7, #e879f9);
+                box-shadow: 0 0 12px #a855f7;
+                border-radius: 999px;
+              "></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: #a1a1aa;">
+              <span class="current-time">0:00</span>
+              <span class="duration">0:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
-<!-- Part 2: Audio-Reactive Tunnel & Player Script -->
+<!-- Part 2: Multi-Track Audio-Reactive Tunnel Script -->
 <script>
 (function() {
-  const audio = document.getElementById('audio-track-1');
-  const playBtn = document.getElementById('play-btn-1');
-  const progressContainer = document.getElementById('progress-container-1');
-  const progressFill = document.getElementById('progress-fill-1');
-  const currentTimeEl = document.getElementById('current-time-1');
-  const durationEl = document.getElementById('duration-1');
+  const rows = document.querySelectorAll('.track-row');
   const beatCard = document.getElementById('beat-card');
   const beatsTitle = document.getElementById('beats-title');
-  const eqBars = document.querySelectorAll('#eq-bars span');
-  const eqWrapper = document.getElementById('eq-bars');
 
-  let audioCtx, analyser, dataArray, sourceConnected = false;
+  let audioCtx, analyser, dataArray;
+  let activeTrack = null;
+  const connectedAudios = new WeakSet();
 
-  function initAudioAnalyzer() {
-    if (sourceConnected) return;
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    audioCtx = new AudioCtx();
-    analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 128;
-    const source = audioCtx.createMediaElementSource(audio);
-    source.connect(analyser);
-    analyser.connect(audioCtx.destination);
-    dataArray = new Uint8Array(analyser.frequencyBinCount);
-    sourceConnected = true;
+  function setupAudio(audio) {
+    if (!audioCtx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioCtx();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      analyser.connect(audioCtx.destination);
+      dataArray = new Uint8Array(analyser.frequencyBinCount);
+    }
+    if (!connectedAudios.has(audio)) {
+      const source = audioCtx.createMediaElementSource(audio);
+      source.connect(analyser);
+      connectedAudios.add(audio);
+    }
   }
 
   function formatTime(sec) {
@@ -342,23 +425,63 @@
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
-  audio.addEventListener('loadedmetadata', () => { durationEl.textContent = formatTime(audio.duration); });
-  audio.addEventListener('timeupdate', () => {
-    progressFill.style.width = ((audio.currentTime / audio.duration) * 100 || 0) + '%';
-    currentTimeEl.textContent = formatTime(audio.currentTime);
-  });
-  audio.addEventListener('ended', () => { playBtn.textContent = '▶'; eqWrapper.style.opacity = '0.35'; });
+  rows.forEach((row) => {
+    const audio = row.querySelector('.track-audio');
+    const playBtn = row.querySelector('.play-btn');
+    const progressContainer = row.querySelector('.progress-container');
+    const progressFill = row.querySelector('.progress-fill');
+    const currentTimeEl = row.querySelector('.current-time');
+    const durationEl = row.querySelector('.duration');
+    const eqWrapper = row.querySelector('.eq-bars');
+    const eqBars = row.querySelectorAll('.eq-bars span');
 
-  playBtn.addEventListener('click', () => {
-    initAudioAnalyzer();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    if (audio.paused) { audio.play(); playBtn.textContent = '❚❚'; eqWrapper.style.opacity = '1'; }
-    else { audio.pause(); playBtn.textContent = '▶'; eqWrapper.style.opacity = '0.35'; }
-  });
+    const trackObj = { audio, playBtn, eqWrapper, eqBars };
 
-  progressContainer.addEventListener('click', (e) => {
-    const rect = progressContainer.getBoundingClientRect();
-    audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+    audio.addEventListener('loadedmetadata', () => {
+      durationEl.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      progressFill.style.width = ((audio.currentTime / audio.duration) * 100 || 0) + '%';
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener('ended', () => {
+      playBtn.textContent = '▶';
+      eqWrapper.style.opacity = '0.35';
+      if (activeTrack === trackObj) activeTrack = null;
+    });
+
+    playBtn.addEventListener('click', () => {
+      setupAudio(audio);
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      if (audio.paused) {
+        // Pause any other currently playing track
+        rows.forEach((otherRow) => {
+          const otherAudio = otherRow.querySelector('.track-audio');
+          if (otherAudio !== audio && !otherAudio.paused) {
+            otherAudio.pause();
+            otherRow.querySelector('.play-btn').textContent = '▶';
+            otherRow.querySelector('.eq-bars').style.opacity = '0.35';
+          }
+        });
+        audio.play();
+        playBtn.textContent = '❚❚';
+        eqWrapper.style.opacity = '1';
+        activeTrack = trackObj;
+      } else {
+        audio.pause();
+        playBtn.textContent = '▶';
+        eqWrapper.style.opacity = '0.35';
+        activeTrack = null;
+      }
+    });
+
+    progressContainer.addEventListener('click', (e) => {
+      const rect = progressContainer.getBoundingClientRect();
+      audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+    });
   });
 
   const canvas = document.getElementById('tunnel-canvas');
@@ -392,10 +515,12 @@
 
   function animate() {
     let bass = 0;
-    if (analyser && !audio.paused) {
+    if (analyser && activeTrack && !activeTrack.audio.paused) {
       analyser.getByteFrequencyData(dataArray);
       bass = ((dataArray[0] + dataArray[1] + dataArray[2] + dataArray[3]) / 4) / 255;
-      eqBars.forEach((bar, idx) => { bar.style.height = Math.max(5, ((dataArray[idx * 3 + 1] || 0) / 255) * 22) + 'px'; });
+      activeTrack.eqBars.forEach((bar, idx) => {
+        bar.style.height = Math.max(5, ((dataArray[idx * 3 + 1] || 0) / 255) * 22) + 'px';
+      });
     }
 
     const pulse = Math.pow(bass, 1.8);
