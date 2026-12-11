@@ -181,3 +181,193 @@
 </html>
 
     <link rel="icon" type="image/png" href="/favicon.png">
+<!-- Animated 3D Wireframe Tunnel Sample Beats Section -->
+<section id="sample-beats" style="
+  position: relative;
+  overflow: hidden;
+  background-color: #0b0b0d;
+  color: #fff;
+  padding: 70px 20px;
+  text-align: center;
+  font-family: sans-serif;
+  min-height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+">
+  <!-- Animated Background Canvas -->
+  <canvas id="tunnel-canvas" style="
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  "></canvas>
+
+  <!-- Beat Player Foreground -->
+  <div style="position: relative; z-index: 1; width: 100%; max-width: 520px;">
+    <h2 style="
+      color: #fff;
+      text-shadow: 0 0 20px rgba(168, 85, 247, 0.9);
+      font-size: 2.3rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    ">Sample Beats</h2>
+    <p style="color: #d8b4fe; margin-bottom: 30px; font-size: 0.95rem;">
+      Dranks Productions — Preview Tracks
+    </p>
+
+    <div style="
+      background: rgba(15, 15, 20, 0.8);
+      backdrop-filter: blur(8px);
+      padding: 25px;
+      border-radius: 14px;
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      box-shadow: 0 0 35px rgba(168, 85, 247, 0.25);
+    ">
+      <!-- Track 1 -->
+      <div>
+        <h3 style="margin: 0 0 12px 0; font-size: 1.15rem; color: #f3e8ff;">Track 1 - Sample Beat</h3>
+        <audio controls controlsList="nodownload" style="width: 100%; border-radius: 8px;">
+          <source src="/track1.mp3" type="audio/mpeg">
+          Your browser does not support the audio player.
+        </audio>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Animation Script -->
+<script>
+(function() {
+  const canvas = document.getElementById('tunnel-canvas');
+  const ctx = canvas.getContext('2d');
+  let width, height, cx, cy;
+
+  function resize() {
+    width = canvas.width = canvas.parentElement.offsetWidth;
+    height = canvas.height = canvas.parentElement.offsetHeight;
+    cx = width / 2;
+    cy = height / 2;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Tunnel frames & flying sparkles/arrows
+  const frames = Array.from({ length: 12 }, (_, i) => i / 12);
+  const particles = Array.from({ length: 55 }, () => ({
+    angle: Math.random() * Math.PI * 2,
+    z: Math.random(),
+    speed: 0.003 + Math.random() * 0.005,
+    type: Math.random() > 0.35 ? 'star' : 'arrow',
+    size: 2 + Math.random() * 4
+  }));
+
+  function drawStar(x, y, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2;
+      ctx.lineTo(x + Math.cos(a) * r * 2.2, y + Math.sin(a) * r * 2.2);
+      ctx.lineTo(x + Math.cos(a + Math.PI / 4) * r * 0.6, y + Math.sin(a + Math.PI / 4) * r * 0.6);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function animate() {
+    ctx.fillStyle = '#0b0b0d';
+    ctx.fillRect(0, 0, width, height);
+
+    const maxDim = Math.max(width, height);
+
+    // 1. Perspective Grid Lines
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.lineWidth = 1;
+    for (let i = -4; i <= 4; i++) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + (i / 4) * maxDim, 0);
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + (i / 4) * maxDim, height);
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(0, cy + (i / 4) * maxDim);
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(width, cy + (i / 4) * maxDim);
+      ctx.stroke();
+    }
+
+    // 2. Moving Square Tunnel Rings
+    frames.forEach((z, idx) => {
+      frames[idx] += 0.0035;
+      if (frames[idx] > 1) frames[idx] = 0;
+
+      const scale = Math.pow(frames[idx], 2.2);
+      const size = scale * maxDim * 1.1;
+      ctx.strokeStyle = `rgba(216, 180, 254, ${scale * 0.35})`;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(cx - size / 2, cy - size / 2, size, size);
+    });
+
+    // 3. Center Vanishing Point Glow
+    const glow = ctx.createRadialGradient(cx, cy, 1, cx, cy, 90);
+    glow.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+    glow.addColorStop(0.3, 'rgba(168, 85, 247, 0.4)');
+    glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 90, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 4. Flying Stars & Arrows
+    particles.forEach(p => {
+      p.z += p.speed;
+      if (p.z > 1) {
+        p.z = 0.01;
+        p.angle = Math.random() * Math.PI * 2;
+      }
+
+      const dist = Math.pow(p.z, 2) * maxDim * 0.75;
+      const x = cx + Math.cos(p.angle) * dist;
+      const y = cy + Math.sin(p.angle) * dist;
+      const alpha = Math.min(1, p.z * 1.5);
+      const s = p.size * p.z * 1.8;
+
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+      ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+
+      if (p.type === 'star') {
+        drawStar(x, y, s);
+      } else {
+        // Streak + Arrowhead flying outward
+        const tailDist = Math.max(0, dist - s * 12);
+        const tx = cx + Math.cos(p.angle) * tailDist;
+        const ty = cy + Math.sin(p.angle) * tailDist;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(p.angle);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-s * 3, -s * 1.5);
+        ctx.lineTo(-s * 3, s * 1.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    });
+
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+</script>
+
+
